@@ -7,12 +7,13 @@ Copy these skill folders into wherever your agent already loads Agent Skills. Co
 ```bash
 git clone https://github.com/NexLLMSupport/nexllm-skills.git
 cd nexllm-skills
-# Released tag v0.1.6 is the twelve-skill pack. This revision adds
-# dreamina-seedance-2.5-image-to-video. Stay here to copy that skill.
-# git checkout v0.1.6   # does not include the Dreamina 2.5 image-to-video skill
+git checkout v0.1.7
+# Released tag v0.1.7 is the thirteen-skill pack, including
+# generate-video and dreamina-seedance-2.5-image-to-video.
+# git checkout v0.1.6   # previous twelve-skill pack; does not include the Dreamina 2.5 image-to-video skill
 ```
 
-Then use the paths below (`/path/to/nexllm-skills` = this clone). Copy `dreamina-seedance-2.5-image-to-video` from this revision, not from tag `v0.1.6`.
+Then use the paths below (`/path/to/nexllm-skills` = this clone). Copy `dreamina-seedance-2.5-image-to-video` from tag `v0.1.7`. Tag `v0.1.6` does not include that folder.
 
 ## Before you start
 
