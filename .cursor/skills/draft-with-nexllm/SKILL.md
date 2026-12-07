@@ -62,7 +62,7 @@ See `nexllm-mcp`: HTTP auth (`401`/`403`) vs tool codes (`INSUFFICIENT_CREDITS`,
 ## Refuse
 
 - Image generation — point the user at `product-hero-image`, `product-photography`, or other image outcome skills in this pack.
-- Video — point the user at `generate-video` (`generate_video`).
+- Video — point the user at `generate-video` (`generate_video`). Official Dreamina Seedance 2.5 first-frame image-to-video is `dreamina-seedance-2.5-image-to-video` (pass `image`, omit `ratio`).
 - Audio, music, or 3D — those MCP tools are not available.
 - Presenting memorized model IDs as if they were verified for this key.
 - Claiming streaming output from MCP `generate_text`.

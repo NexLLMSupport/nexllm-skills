@@ -8,7 +8,7 @@ description: >
 
 # Photoreal stills
 
-Outcome skill: still images that read as real photographs — natural light, believable materials, restrained processing. This skill is a still — no reference-image upload. A short MP4 is `generate-video`.
+Outcome skill: still images that read as real photographs — natural light, believable materials, restrained processing. This skill is a still — no reference-image upload. A short MP4 is `generate-video`. Official Dreamina Seedance 2.5 first-frame image-to-video from a still is `dreamina-seedance-2.5-image-to-video`.
 
 ## Prerequisites
 
@@ -71,6 +71,7 @@ or `data: [{ "b64_json": "..." }]`. Parse JSON; prefer `url`. Arguments: `model`
 - `product-photography` / `product-hero-image` — product / ecommerce framing
 - `text-in-image` — when legible on-image copy is the goal instead
 - `generate-video` — short MP4 via `generate_video` (this skill is a still)
+- `dreamina-seedance-2.5-image-to-video` — official Dreamina Seedance 2.5 first-frame image-to-video (omit `ratio`)
 - `nexllm-mcp` — foundation tools and errors
 
 ## Errors
@@ -79,7 +80,7 @@ See `nexllm-mcp` (HTTP `401`/`403` vs tool codes such as `INSUFFICIENT_CREDITS`,
 
 ## Refuse
 
-- Video — this skill is a still; use `generate-video`. Audio, 3D, and voiceover are not on this MCP server.
+- Video — this skill is a still; use `generate-video`. Official Dreamina Seedance 2.5 first-frame image-to-video is `dreamina-seedance-2.5-image-to-video`. Audio, 3D, and voiceover are not on this MCP server.
 - Claiming photoreal output of a real identifiable private person from a photo upload (no image input exists).
 - Hardcoding a model without `list_models`.
 
