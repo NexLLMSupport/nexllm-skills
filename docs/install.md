@@ -7,10 +7,12 @@ Copy these skill folders into wherever your agent already loads Agent Skills. Co
 ```bash
 git clone https://github.com/NexLLMSupport/nexllm-skills.git
 cd nexllm-skills
-git checkout v0.1.6
+# Released tag v0.1.6 is the twelve-skill pack. This revision adds
+# dreamina-seedance-2.5-image-to-video. Stay here to copy that skill.
+# git checkout v0.1.6   # does not include the Dreamina 2.5 image-to-video skill
 ```
 
-Then use the paths below (`/path/to/nexllm-skills` = this clone).
+Then use the paths below (`/path/to/nexllm-skills` = this clone). Copy `dreamina-seedance-2.5-image-to-video` from this revision, not from tag `v0.1.6`.
 
 ## Before you start
 
@@ -38,6 +40,7 @@ cp -R /path/to/nexllm-skills/skills/nexllm-mcp \
       /path/to/nexllm-skills/skills/composite-scene \
       /path/to/nexllm-skills/skills/seedream-pro-layouts \
       /path/to/nexllm-skills/skills/generate-video \
+      /path/to/nexllm-skills/skills/dreamina-seedance-2.5-image-to-video \
       .claude/skills/
 ```
 
@@ -104,6 +107,7 @@ Pair recipes with MCP tools — skills alone do not talk to NexLLM.
 | “Product with a person in a kitchen scene” | `composite-scene` | `list_models` → `generate_image` |
 | “Poster layout with three products and a headline” | `seedream-pro-layouts` | `list_models` → `generate_image` |
 | “Short clip of a red ball rolling across a table” | `generate-video` | `list_models` → `generate_video` |
+| “Animate this still with Dreamina Seedance 2.5” | `dreamina-seedance-2.5-image-to-video` | `list_models` → `generate_video` (`image` set, `ratio` omitted, 4s `480p` for a cheap check) |
 | “Make a vertical launch video with voiceover” | `nexllm-mcp` (refuse the audio) | no fake audio tool |
 
 ## Updating

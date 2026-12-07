@@ -30,7 +30,7 @@ Docs: https://docs.nexllm.ai/integrations/mcp-integration
 | `model_metadata` | Metadata for a catalog model. Use only fields the tool returns |
 | `generate_text` | Chat / completion through the gateway |
 | `generate_image` | Image generation through the gateway |
-| `generate_video` | Short MP4. One call creates the task, polls, and fetches the file. See `generate-video` |
+| `generate_video` | Short MP4. One call creates the task, polls, and fetches the file. Text-to-video, and image-to-video where `ratio` is still allowed (Seedance 1.0 and Dreamina 2.0): `generate-video`. Official `byteplus/Dreamina-Seedance-2.5` first-frame image-to-video: `dreamina-seedance-2.5-image-to-video` (pass `image`, omit `ratio`) |
 
 Do **not** invent other MCP tool names. Do **not** call audio, music, TTS, 3D, or ComfyUI tools — they are not on this server. Video is `generate_video` only. Do not send video catalog ids to `generate_text` or `generate_image`.
 
@@ -68,8 +68,10 @@ or `{ "b64_json": "..." }` inside `data[]`.
 - On success the JSON includes `download_ref` (`method: GET`, `path` under `/generated-videos/...`, `expires_at`, `content_type: video/mp4`). That path is a short-lived file on `https://mcp.nexllm.ai`, valid for **15 minutes**. GET it with the **same Bearer** as the MCP session (the OAuth access token, not a NexLLM API key on this host). Do not use `HEAD`. After expiry the server returns HTTP 404.
 - Omitted `seconds` send **5**, never `-1`. Pass `-1` only when the user explicitly wants a Dreamina model to choose the duration.
 - Omitted `size` sends **480p**. Default and recommend `480p` unless the user asks for `720p` or `1080p`.
-- `seconds: 2` is legal for Seedance 1.0 pro and pro-fast (allowed 2–12; cheapest legal duration is 2). The tool rejects `seconds: 2` for every Dreamina id **locally, before any gateway call**, so that shape is not billed. Dreamina 2.0 / fast / mini allow 4–15 or `-1` (cheapest legal 4). Dreamina 2.5 allows 4–30 or `-1` (cheapest legal 4).
-- Catalog ids and the download steps are in skill `generate-video`. Require `list_models` before hardcoding an id. BytePlus is the NexLLM channel / LLM partner whose published duration policy covers this route.
+- `seconds: 2` is legal for Seedance 1.0 pro and pro-fast (allowed 2–12; cheapest legal duration is 2). The tool rejects `seconds: 2` for every Dreamina id **locally, before any gateway call**, so that shape is not billed. Dreamina 2.0 / fast / mini allow 4–15 or `-1` (cheapest legal 4). Dreamina 2.5 allows 4–30 or `-1` (cheapest legal 4). The cheapest Dreamina 2.5 check is **4 seconds at 480p**.
+- Optional `image` is a public https URL or a `data:image/...;base64` data URI. When set, the server sends the still only as `metadata.content` on JSON POST `/v1/videos` (a text part, then `image_url`). It is not a file upload, not `input_reference`, and not top-level content. Omit `image` for text-to-video.
+- Text-to-video may set `ratio` for every family. Image-to-video may set `ratio` for Seedance 1.0 and Dreamina 2.0. Dreamina Seedance 2.5 with an image must omit `ratio` so the vendor uses an adaptive ratio that follows the first frame. Explicit `16:9` and `1:1` are rejected. The live tool rejects a caller-supplied `ratio` on that path locally and does not send `metadata.ratio`. Do not default `ratio` to `16:9` on a Dreamina 2.5 image call.
+- Catalog ids and the download steps are in skill `generate-video` (text-to-video, and image-to-video on Seedance 1.0 and Dreamina 2.0) and skill `dreamina-seedance-2.5-image-to-video` (official `byteplus/Dreamina-Seedance-2.5` first-frame image-to-video only). Require `list_models` before hardcoding an id. Never use `Dola-Seedance-*`. BytePlus is the NexLLM channel / LLM partner whose published duration policy covers this route.
 
 ### `list_models`
 
@@ -117,12 +119,13 @@ Handle **both** surfaces:
 3. Pass the **exact** model `id` from discovery into `generate_text`, `generate_image`, or `generate_video`. Video catalog ids go only to `generate_video`.
 4. Parse JSON-in-text results; for images, use `data[].url` or `data[].b64_json` as above. For video, use `download_ref` (same-auth GET, 15 minutes) and do not expect base64 or an upstream URL.
 5. If MCP is not connected, say so and point at https://docs.nexllm.ai/integrations/mcp-integration — do not pretend a call succeeded.
-6. If the user asks for a short video, use `generate_video` (skill `generate-video`): `list_models` first, default **480p**, family duration rules in that skill. If they ask for **audio, music, voiceover, or 3D**, refuse clearly: those MCP tools are not available.
+6. If the user asks for a short video, use `generate_video`. Text-to-video, and image-to-video on Seedance 1.0 or Dreamina 2.0: skill `generate-video` (`list_models` first, default **480p**, family duration rules in that skill; do not apply a blanket `ratio` of `16:9` to Dreamina 2.5 image-to-video). Official `byteplus/Dreamina-Seedance-2.5` first-frame image-to-video: skill `dreamina-seedance-2.5-image-to-video` (pass `image`, omit `ratio`, minimum 4 seconds, cheapest check 4s `480p`). If they ask for **audio, music, voiceover, or 3D**, refuse clearly: those MCP tools are not available.
 
 ## Related skills
 
 - `nexllm-models` — discover and compare models / pricing
-- `generate-video` — short text-to-video MP4 via `generate_video`
+- `generate-video` — text-to-video, and image-to-video on Seedance 1.0 and Dreamina 2.0 (ratio still allowed) via `generate_video`
+- `dreamina-seedance-2.5-image-to-video` — official `byteplus/Dreamina-Seedance-2.5` first-frame image-to-video only; pass `image`, omit `ratio`
 - `draft-with-nexllm` — text drafts via `generate_text`
 - `product-hero-image` — product / hero stills via `generate_image`
 - `product-photography` — studio / lifestyle / hero product stills

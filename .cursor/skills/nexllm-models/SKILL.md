@@ -36,7 +36,7 @@ Do not call `generate_text`, `generate_image`, or `generate_video` in this skill
 4. For those IDs, call `model_pricing` when the user asked about cost or “cheapest”.
 5. Pricing shape when present: `{object:"list", data:[{model, currency, input_price_per_million, output_price_per_million}, ...]}`. Some image, video, or other unpriceable rows return **empty `data`** — say “no quote from `model_pricing`” rather than inventing a price; generation can still proceed later with a user warning. Do not invent a billed USD amount for video.
 6. Summarize side by side: id, likely use (text vs image vs video from heuristics), and price notes from `model_pricing` (or “unquoted”). Do not invent a billed USD amount when `model_pricing` is empty. Video tool results also have no price.
-7. Stop. Offer to draft text (`draft-with-nexllm`), make an image (`product-hero-image`, `product-photography`, `photoreal-stills`, `text-in-image`, `logo-concepts`, `game-assets-2d`, `composite-scene`, `seedream-pro-layouts`), or make a short MP4 (`generate-video`) only if the user wants a next step.
+7. Stop. Offer to draft text (`draft-with-nexllm`), make an image (`product-hero-image`, `product-photography`, `photoreal-stills`, `text-in-image`, `logo-concepts`, `game-assets-2d`, `composite-scene`, `seedream-pro-layouts`), make a short MP4 (`generate-video`), or run official Dreamina Seedance 2.5 first-frame image-to-video (`dreamina-seedance-2.5-image-to-video`) only if the user wants a next step.
 
 ## Errors
 
@@ -45,7 +45,7 @@ Auth failures (`401` / `403` scope/connection) vs tool codes — see `nexllm-mcp
 ## Refuse
 
 - Audio, music, or 3D — say MCP does not expose those tools.
-- Treating video as missing. Video models can appear in `list_models`. A short MP4 is `generate-video` (`generate_video`), not a tool invented here.
+- Treating video as missing. Video models can appear in `list_models`. A short MP4 is `generate-video` (`generate_video`). Official `byteplus/Dreamina-Seedance-2.5` first-frame image-to-video is `dreamina-seedance-2.5-image-to-video`. Do not invent a video tool.
 - Inventing IDs that did not appear in `list_models`.
 - Inventing prices when `model_pricing` returned empty.
 

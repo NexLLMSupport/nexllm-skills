@@ -1,7 +1,7 @@
 {
   "name": "nexllm-skills",
   "version": "0.1.6",
-  "description": "NexLLM MCP agent skills for model discovery, pricing, text generation, image outcomes (product, photoreal, text-in-image, logo concepts, 2D assets, composite scenes, Seedream pro layouts), and short video via generate_video.",
+  "description": "NexLLM MCP agent skills for model discovery, pricing, text generation, image outcomes (product, photoreal, text-in-image, logo concepts, 2D assets, composite scenes, Seedream pro layouts), short video via generate_video, and Dreamina Seedance 2.5 first-frame image-to-video.",
   "author": {
     "name": "NexLLMSupport",
     "email": "support@nexllm.ai"
