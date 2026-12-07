@@ -11,12 +11,12 @@ Skills are Markdown folders (`SKILL.md`). They do not replace the API. Connect M
 | MCP URL | `https://mcp.nexllm.ai/mcp` |
 | MCP docs | https://docs.nexllm.ai/integrations/mcp-integration |
 | Scope | `list_models`, `model_pricing`, `list_capabilities`, `model_metadata`, `generate_text`, `generate_image`, `generate_video` |
-| Version | **v0.1.6** (released tag). This revision adds the Dreamina Seedance 2.5 image-to-video skill and does not tag a release |
+| Version | **v0.1.7** (released tag). Thirteen-skill pack: `generate-video` and `dreamina-seedance-2.5-image-to-video` |
 | Not included | Audio, 3D, upscale/edit APIs, LoRA training, ComfyUI, marketplace plugins |
 
 ## Skills in this pack
 
-Thirteen skill folders in this revision. Tag `v0.1.6` has the twelve skills through `generate-video`.
+Thirteen skill folders. Tag **`v0.1.7`** is the released pack and includes both `generate-video` and `dreamina-seedance-2.5-image-to-video`. Older tag `v0.1.6` is the previous twelve-skill pack and does not include the dedicated Dreamina Seedance 2.5 image-to-video skill.
 
 | Folder | Name | Outcome |
 | --- | --- | --- |
@@ -39,12 +39,13 @@ Every generate skill **requires `list_models` before hardcoding an ID**. A sugge
 ## Quick install
 
 1. Connect NexLLM MCP in your agent (OAuth key-paste on `connect.nexllm.ai`). See [MCP integration](https://docs.nexllm.ai/integrations/mcp-integration).
-2. Clone this pack, then copy skill folders into your agent’s skills directory (keep each folder’s `SKILL.md`). Tag **`v0.1.6`** is the released twelve-skill pack (text-to-video `generate-video` only). This revision adds `dreamina-seedance-2.5-image-to-video` and the updated video recipes. It does not create a tag. Stay on this revision to copy the new skill. `git checkout v0.1.6` does not include it.
+2. Clone this pack at tag **`v0.1.7`**, then copy skill folders into your agent’s skills directory (keep each folder’s `SKILL.md`). Tag **`v0.1.7`** is the released thirteen-skill pack (`generate-video` and `dreamina-seedance-2.5-image-to-video`). Older tag `v0.1.6` is the previous twelve-skill pack and does not include the dedicated Dreamina Seedance 2.5 image-to-video skill.
 
 ```bash
 git clone https://github.com/NexLLMSupport/nexllm-skills.git
 cd nexllm-skills
-# optional: git checkout v0.1.6   # released pack, without the Dreamina 2.5 image-to-video skill
+git checkout v0.1.7
+# optional: git checkout v0.1.6   # previous twelve-skill pack, without the Dreamina 2.5 image-to-video skill
 ```
 
 ### Claude Code
@@ -137,7 +138,7 @@ nexllm-skills/
 
 ## Naming note
 
-Folder names stay aligned with the Mintlify skills docs (`nexllm-mcp`, `nexllm-models`, `draft-with-nexllm`, `product-hero-image`, plus the v0.1.4 image outcomes and v0.1.5 `seedream-pro-layouts`). v0.1.6 adds `generate-video` in this pack. This revision adds `dreamina-seedance-2.5-image-to-video` for official Dreamina Seedance 2.5 first-frame image-to-video. Both video skills belong on the existing Skills page when that page is updated. Tag `v0.1.6` does not include the new folder.
+Folder names stay aligned with the Mintlify skills docs (`nexllm-mcp`, `nexllm-models`, `draft-with-nexllm`, `product-hero-image`, plus the v0.1.4 image outcomes and v0.1.5 `seedream-pro-layouts`). v0.1.6 adds `generate-video` in this pack. v0.1.7 adds `dreamina-seedance-2.5-image-to-video` for official Dreamina Seedance 2.5 first-frame image-to-video. Both video skills belong on the existing Skills page when that page is updated. Tag `v0.1.6` does not include that folder.
 
 MCP Server’s discovery sketch used shorter aliases (`nexllm-pick-model`, `nexllm-write`, `nexllm-draw`) — same outcomes, different names. **Do not rename** this pack to those aliases for v0.1; if you need mental mapping:
 
